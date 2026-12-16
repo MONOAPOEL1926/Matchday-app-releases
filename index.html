@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1e30">
+<meta name="description" content="Matchday — ενημέρωση για τις προπωλήσεις του ΑΠΟΕΛ, διαθέσιμα εισιτήρια και ιστορικό. Δωρεάν εφαρμογή για Android, από MONOAPOEL 1926.">
+<title>Matchday · Η εφαρμογή των ΑΠΟΕΛιστών</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1725;--panel:#142d43;--panel2:#1b384e;--ink:#eef5fc;--muted:#a8bed0;--gold:#ffd232;--border:#385268;--max:1100px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 4%,#1c4565 0,transparent 38%),radial-gradient(ellipse at 10% 49%,#123e48 0,transparent 34%),var(--bg);color:var(--ink);line-height:1.6;font-size:16px}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:4px}svg{display:block}button{font:inherit}.wrap{max-width:var(--max);margin:auto;padding:0 28px}
+.top{border-bottom:1px solid #a9c8e51f;background:#0b1e30dd;backdrop-filter:blur(20px);position:sticky;top:0;z-index:10}.top-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{display:flex;gap:11px;align-items:center;font-size:23px;font-weight:800;letter-spacing:-.6px;white-space:nowrap}.logo-icon{width:44px;height:44px;border-radius:13px;box-shadow:0 6px 20px #0002;flex:none}.links{display:flex;align-items:center;gap:30px;font-weight:600;color:#cbdae8;font-size:14px}.links a:hover{color:var(--gold)}.small-btn{background:var(--gold);color:#142331;padding:9px 16px;border-radius:10px;font-size:14px;font-weight:800;white-space:nowrap}.small-btn:hover{background:#ffe170;color:#142331!important}
+.hero{padding:80px 0 72px;display:grid;grid-template-columns:1.12fr .88fr;gap:70px;align-items:center;min-height:610px}.kicker{display:inline-flex;align-items:center;border:1px solid #e4bb3547;border-radius:30px;padding:6px 12px;gap:9px;color:#ffe270;background:#ebc82c0b;font-size:13px;font-weight:700;letter-spacing:.01em}.kicker i{height:8px;width:8px;background:var(--gold);border-radius:50%;display:block}.hero h1{font-size:clamp(46px,6vw,76px);line-height:1.04;margin:21px 0 23px;letter-spacing:-.07em}.hero h1 em{font-style:normal;color:var(--gold)}.hero .lead{font-size:19px;max-width:520px;color:#bfd1e0;line-height:1.65;margin:0 0 29px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:57px;padding:14px 24px;border-radius:15px;font-size:17px;font-weight:800;text-align:center;transition:transform .18s,background .18s;letter-spacing:-.025em}.btn-main{background:var(--gold);color:#101e2b;box-shadow:0 8px 28px #ffcc0020}.btn-main:hover{background:#ffe267;transform:translateY(-2px)}.btn-secondary{background:#ffffff09;border:1px solid #ffffff2a;color:#e6f0fa}.btn-secondary:hover{background:#ffffff13;transform:translateY(-2px)}.btn svg{width:21px;height:21px;flex:none}.meta{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;margin-top:17px;font-size:13px;font-weight:600;color:#a7bbce}.meta .release{color:var(--gold)}.meta .sep{border-left:1px solid #718497;display:inline-block;height:13px}
+.phone-stage{position:relative;display:flex;justify-content:center;align-items:center;isolation:isolate}.phone-stage:before{content:"";position:absolute;inset:12% -8% 10%;background:radial-gradient(ellipse,#2b687859,transparent 65%);z-index:-1;filter:blur(5px)}.phone{width:min(100%,315px);border-radius:40px;border:9px solid #101d29;padding:10px;background:linear-gradient(145deg,#254763,#0d253c 55%,#0a1928);box-shadow:0 35px 80px #0006,0 0 0 1px #9ec0db55;position:relative;min-height:524px}.camera{border-radius:12px;background:#090f16;width:73px;height:7px;margin:0 auto 19px}.screen-head{display:flex;align-items:center;gap:9px;padding:0 4px 11px;font-size:19px;font-weight:800}.screen-head .mini-logo{width:31px;height:31px;border-radius:9px}.screen-card{padding:13px 12px;background:#a0cee40a;border:1px solid #ffffff23;border-radius:15px}.screen-label{color:#a5bdd1;font-size:10px;letter-spacing:.07em;line-height:1.5}.screen-title{font-size:15px;line-height:1.4;font-weight:750;margin-top:6px}.screen-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.screen-stat{background:#8baac212;border:1px solid #ffffff20;border-radius:13px;padding:12px}.screen-number{display:block;margin-top:8px;font-size:25px;color:var(--gold);font-weight:600}.screen-button{padding:12px;background:var(--gold);color:#16202a;border-radius:20px;font-size:12px;text-align:center;font-weight:800;margin:11px 0}.map-card{border:1px solid #ffffff23;border-radius:15px;padding:12px;text-align:center;background:#0c2133c0}.map-card p{font-size:12px;font-weight:700;margin:0 0 5px}.pitch{width:100%;height:143px;display:block}.tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 2px 5px;margin-top:11px;border:1px solid #ffffff16;border-radius:15px;background:#24415580}.tab{color:#aec5d8;font-size:9px;text-align:center;line-height:1.3}.tab b{display:block;font-size:17px;margin-bottom:4px;color:#9eb9cf}.tab.active,.tab.active b{color:var(--gold)}.phone-footer{font-size:9px;text-align:center;color:#a7bac8;line-height:1.4;margin-top:11px}.preview-label{position:absolute;bottom:-30px;left:0;right:0;text-align:center;color:var(--muted);font-size:12px}
+.band{background:#ffffff04;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14}.band-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px 28px}.band-item{display:flex;gap:13px;align-items:center;min-width:0}.band-icon{width:40px;height:40px;flex:none;color:var(--gold);border:1px solid #e9be3430;background:#ffd2320a;border-radius:11px;padding:9px}.band-item b{display:block;font-size:15px}.band-item span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
+.section{padding:76px 0}.eyebrow{color:var(--gold);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.17em;display:block;margin-bottom:8px}h2{margin:0 0 16px;font-size:clamp(29px,4vw,40px);letter-spacing:-.05em;line-height:1.18}.sub{color:var(--muted);max-width:640px;margin:0 0 34px}.features{display:grid;grid-template-columns:1fr 1fr;gap:15px}.feature{display:grid;grid-template-columns:52px 1fr;gap:17px;border:1px solid #ffffff19;background:linear-gradient(135deg,#1d3b52ac,#14293d9c);border-radius:20px;padding:26px}.feature svg{color:var(--gold);border-radius:13px;background:#ffd63512;padding:11px;width:52px;height:52px}.feature h3{font-size:19px;margin:0 0 6px;line-height:1.35;letter-spacing:-.025em}.feature p{color:#a8bed0;margin:0;font-size:15px}.install{border:1px solid #ffffff1f;border-radius:25px;background:linear-gradient(115deg,#1a364b,#102538);padding:36px;display:grid;grid-template-columns:.8fr 1fr;gap:45px;align-items:start}.install h2{margin-top:6px}.steps{display:grid;gap:20px}.step{display:grid;grid-template-columns:38px 1fr;gap:15px;align-items:start}.step span{height:38px;width:38px;border-radius:12px;background:#ffd232;color:#12222e;display:grid;place-items:center;font-weight:800}.step h3{margin:0 0 4px;font-size:17px}.step p{margin:0;color:#afc2d1;font-size:15px}.notice{border-left:3px solid #ffd232;padding:12px 0 12px 14px;color:var(--muted);font-size:14px;margin:23px 0}.faq{display:grid;gap:10px;margin-top:26px}.faq details{background:#162e43;border:1px solid #ffffff1f;border-radius:15px;padding:14px 19px}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 1px;color:#b8cad9}.cta{padding:45px;text-align:center;border:1px solid #ffcf3240;background:linear-gradient(135deg,#303e34,#1a344b);border-radius:25px}.cta h2{margin-bottom:10px}.cta p{color:#b9cada;margin-bottom:25px}.footer{border-top:1px solid #ffffff1a;padding:32px 0;color:#a2b9ca;font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:24px;align-items:center}.footer strong{color:#e0eaf2}.footer a:hover{color:var(--gold)}.footer small{display:block;margin-top:6px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:50px;min-height:auto;padding-top:48px;padding-bottom:69px}.hero h1{font-size:clamp(43px,9vw,71px)}.hero .lead{font-size:18px}.phone{width:286px}.links{gap:12px}.links .secondary-link{display:none}.band-inner{grid-template-columns:1fr;gap:17px}.section{padding:50px 0}.features{grid-template-columns:1fr}.install{grid-template-columns:1fr;padding:25px;gap:22px}.footer-inner{flex-direction:column;align-items:flex-start}.top-inner{min-height:66px;gap:10px}.wrap{padding:0 20px}.band-inner{padding:22px 20px}.cta{padding:30px 20px}}
+@media(max-width:390px){.logo{font-size:21px}.logo-icon{width:38px;height:38px}.small-btn{padding:9px 12px}.btn{width:100%}.feature{padding:20px;grid-template-columns:44px 1fr;gap:13px}.feature svg{width:44px;height:44px}.hero h1{letter-spacing:-.055em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap top-inner">
+<a class="logo" href="#" aria-label="Matchday αρχική"><svg class="logo-icon" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#193a53"/><path d="M24 34h60v12c-10 0-10 16 0 16v12H24V62c10 0 10-16 0-16z" fill="#ffd232"/><path d="M65 38v7m0 5v8m0 5v7" stroke="#193a53" stroke-width="3"/></svg>Matchday</a>
+<nav class="links" aria-label="Πλοήγηση"><a class="secondary-link" href="#features">Λειτουργίες</a><a class="secondary-link" href="#install">Εγκατάσταση</a><a class="small-btn" href="https://github.com/Mavrizz05/Matchday-app-releases/releases/latest/download/Matchday.apk">Λήψη APK</a></nav>
+</div>
+</header>
+<main>
+<section class="wrap hero">
+<div>
+<span class="kicker"><i></i>Για τους φίλους του ΑΠΟΕΛ</span>
+<h1>Ο αγώνας αρχίζει <em>πριν τη σέντρα.</em></h1>
+<p class="lead">Η εφαρμογή Matchday συγκεντρώνει την ενημέρωση για προπωλήσεις, διαθεσιμότητα εισιτηρίων, τμήματα και ιστορικό αγώνων στο κινητό σου.</p>
+<div class="actions"><a class="btn btn-main" href="https://github.com/Mavrizz05/Matchday-app-releases/releases/latest/download/Matchday.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Κατέβασε το Matchday</a><a class="btn btn-secondary" href="https://github.com/Mavrizz05/Matchday-app-releases/releases/latest">Στοιχεία έκδοσης</a></div>
+<div class="meta"><span>Android</span><span class="sep"></span><span class="release" id="release-version">Τελευταία έκδοση</span><span class="sep"></span><span>Δωρεάν</span></div>
+</div>
+<div class="phone-stage" aria-label="Ενδεικτική προβολή της εφαρμογής">
+<div class="phone" aria-hidden="true">
+<div class="camera"></div>
+<div class="screen-head"><svg class="mini-logo" viewBox="0 0 108 108"><rect width="108" height="108" rx="24" fill="#17384f"/><path d="M24 34h60v12c-10 0-10 16 0 16v12H24V62c10 0 10-16 0-16z" fill="#ffd232"/><path d="M65 38v7m0 5v8m0 5v7" stroke="#17384f" stroke-width="3"/></svg>Matchday</div>
+<div class="screen-card"><div class="screen-label">ΕΠΙΛΟΓΗ ΑΓΩΝΑ</div><div class="screen-title">Προπωλήσεις ΑΠΟΕΛ</div></div>
+<div class="screen-metrics"><div class="screen-stat"><div class="screen-label">ΔΙΑΘΕΣΙΜΑ</div><b class="screen-number">—</b></div><div class="screen-stat"><div class="screen-label">ΜΕΤΑΒΟΛΗ</div><b class="screen-number" style="color:#e2edf6">—</b></div></div>
+<div class="screen-button">Έναρξη ελέγχων</div>
+<div class="map-card"><p>ΓΣΠ · Χάρτης διαθεσιμότητας</p>
+<svg class="pitch" viewBox="0 0 250 164" fill="none"><g stroke="#8aa8bf" stroke-width="1.2" fill="#29516e"><path d="M55 13h140l26 15H29z"/><path d="M25 33h35v98H25l-12-17V50z"/><path d="M190 33h35l12 17v64l-12 17h-35z"/><path d="M29 135h192l-26 16H55z"/></g><g stroke="#bfd0df" stroke-width="1" opacity=".6"><path d="M73 13v15m26-15v15m26-15v15m26-15v15m26-15v15M25 57h35M25 82h35M25 107h35M190 57h35M190 82h35M190 107h35M73 135v16m26-16v16m26-16v16m26-16v16m26-16v16"/></g><rect x="66" y="34" width="118" height="96" rx="3" fill="#376745"/><g stroke="#c6ddab" stroke-width="1.2" fill="none"><rect x="70" y="38" width="110" height="88"/><path d="M125 38v88"/><circle cx="125" cy="82" r="15"/><path d="M70 59h18v46H70m110-46h-18v46h18M70 73h9v18h-9m110-18h-9v18h9"/></g><circle cx="125" cy="82" r="1.5" fill="#c6ddab"/></svg></div>
+<div class="tabbar"><div class="tab active"><b>▣</b>Γήπεδο</div><div class="tab"><b>▦</b>Τμήματα</div><div class="tab"><b>◷</b>Ιστορικό</div><div class="tab"><b>▥</b>Στατιστικά</div></div>
+<div class="phone-footer">Created by MONOAPOEL 1926<br>Unofficial · Fan-made app</div>
+</div><div class="preview-label">Ενδεικτική απεικόνιση της εφαρμογής</div>
+</div>
+</section>
+<section class="band"><div class="wrap band-inner">
+<div class="band-item"><svg class="band-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12v13H6zM8 4l2 3m6-3-2 3M9 11h.01M15 11h.01M3 8v10m18-10v10M9 20v2m6-2v2"/></svg><div><b>Για Android</b><span>Εγκατάσταση με αρχείο APK</span></div></div>
+<div class="band-item"><svg class="band-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5M4 13a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg><div><b>Έλεγχος ενημερώσεων</b><span>Μέσω GitHub Releases</span></div></div>
+<div class="band-item"><svg class="band-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></svg><div><b>Fan-made</b><span>Δημιουργία MONOAPOEL 1926</span></div></div>
+</div></section>
+<section class="wrap section" id="features">
+<span class="eyebrow">Η εφαρμογή</span><h2>Πληροφορίες για κάθε matchday</h2><p class="sub">Όσα χρειάζεσαι για να παρακολουθείς τις προπωλήσεις, συγκεντρωμένα σε ένα σημείο.</p>
+<div class="features">
+<article class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6zM15 5v3m0 2v4m0 2v3"/></svg><div><h3>Προπωλήσεις και εισιτήρια</h3><p>Παρακολούθησε τους αγώνες και τη μεταβολή των διαθέσιμων εισιτηρίων όταν υπάρχουν δεδομένα.</p></div></article>
+<article class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><div><h3>Γήπεδο και τμήματα</h3><p>Δες τον χάρτη διαθεσιμότητας και τις θέσεις που παρουσιάζονται ανά τμήμα.</p></div></article>
+<article class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg><div><h3>Ιστορικό και στατιστικά</h3><p>Προηγούμενες καταγραφές αγώνων οργανωμένες ανά άθλημα και διοργάνωση.</p></div></article>
+<article class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5M4 13a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg><div><h3>Νέες εκδόσεις</h3><p>Η εφαρμογή ελέγχει κατά την εκκίνηση για διαθέσιμες ενημερώσεις μέσω GitHub.</p></div></article>
+</div>
+</section>
+<section class="wrap section" id="install" style="padding-top:0">
+<div class="install">
+<div><span class="eyebrow">Εγκατάσταση</span><h2>Ξεκίνα σε 3 βήματα.</h2><p class="sub" style="margin-bottom:20px">Δεν χρειάζεσαι λογαριασμό GitHub για τη λήψη του δημόσιου APK.</p><a class="btn btn-main" href="https://github.com/Mavrizz05/Matchday-app-releases/releases/latest/download/Matchday.apk">Λήψη για Android</a><div class="notice">Χρησιμοποίησε μόνο τον επίσημο σύνδεσμο λήψης αυτού του ανεξάρτητου project.</div></div>
+<div class="steps">
+<div class="step"><span>1</span><div><h3>Κατέβασε το APK</h3><p>Πάτησε «Λήψη για Android». Ο σύνδεσμος οδηγεί στο αρχείο της τελευταίας δημοσιευμένης έκδοσης.</p></div></div>
+<div class="step"><span>2</span><div><h3>Άνοιξε το αρχείο</h3><p>Άνοιξε το Matchday.apk από τις λήψεις. Αν σε ρωτήσει το Android, έλεγξε την προέλευση και επίτρεψε την εγκατάσταση μόνο από την εφαρμογή λήψης που εμπιστεύεσαι.</p></div></div>
+<div class="step"><span>3</span><div><h3>Εγκατάστησε και άνοιξε</h3><p>Ολοκλήρωσε την εγκατάσταση. Για επόμενες εκδόσεις, ακολούθησε την ειδοποίηση ενημέρωσης μέσα στην εφαρμογή.</p></div></div>
+</div>
+</div>
+</section>
+<section class="wrap section" style="padding-top:0">
+<span class="eyebrow">Συχνές ερωτήσεις</span><h2>Χρήσιμες πληροφορίες</h2>
+<div class="faq">
+<details><summary>Είναι επίσημη εφαρμογή του ΑΠΟΕΛ;</summary><p>Όχι. Το Matchday είναι ανεξάρτητη, fan-made εφαρμογή από MONOAPOEL 1926. Δεν αποτελεί επίσημη εφαρμογή του σωματείου ή της πλατφόρμας εισιτηρίων.</p></details>
+<details><summary>Πώς ενημερώνεται η εφαρμογή;</summary><p>Κατά το άνοιγμα ελέγχει τις δημοσιευμένες εκδόσεις στο GitHub. Όταν υπάρχει νεότερη συμβατή έκδοση, μπορείς να επιλέξεις «Ενημέρωση τώρα» ή «Αργότερα».</p></details>
+<details><summary>Είναι διαθέσιμη για iPhone;</summary><p>Η παρούσα έκδοση είναι αρχείο APK για Android, όχι για iOS.</p></details>
+<details><summary>Οι αριθμοί είναι επίσημοι ή πάντοτε ζωντανοί;</summary><p>Η διαθεσιμότητα εξαρτάται από τα διαθέσιμα δεδομένα και τον χρόνο τελευταίου ελέγχου. Για επίσημες πληροφορίες και αγορά εισιτηρίων επισκέψου την <a style="color:var(--gold);text-decoration:underline" href="https://tickets.apoelfc.com.cy/">επίσημη πλατφόρμα εισιτηρίων</a>.</p></details>
+</div>
+</section>
+<section class="wrap section" style="padding-top:0"><div class="cta"><h2>Έτοιμος για το επόμενο matchday;</h2><p>Κατέβασε την τελευταία έκδοση στο Android σου.</p><a class="btn btn-main" href="https://github.com/Mavrizz05/Matchday-app-releases/releases/latest/download/Matchday.apk">Κατέβασε το Matchday</a></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div><strong>Matchday · MONOAPOEL 1926</strong><small>Unofficial · Fan-made app · Δεν συνδέεται επίσημα με τον ΑΠΟΕΛ.</small></div><a href="https://github.com/Mavrizz05/Matchday-app-releases/releases">GitHub Releases</a></div></footer>
+<script>
+// Optional public release label. All links stay functional when the API is offline.
+fetch('https://api.github.com/repos/Mavrizz05/Matchday-app-releases/releases/latest',{headers:{'Accept':'application/vnd.github+json'},cache:'no-cache'})
+.then(r=>{if(!r.ok)throw Error('Release unavailable');return r.json()})
+.then(d=>{if(typeof d.tag_name==='string'&&/^[vV]?\d+(\.\d+){1,2}$/.test(d.tag_name)&&Array.isArray(d.assets)&&d.assets.some(a=>a.name==='Matchday.apk'))document.getElementById('release-version').textContent=d.tag_name.startsWith('v')?d.tag_name:'v'+d.tag_name.replace(/^V/,'')})
+.catch(()=>{});
+</script>
+</body>
+</html>
